@@ -1,0 +1,19 @@
+<div class="product-form-container">
+  <h3>📝 Registrar Nuevo Producto</h3>
+  
+  <form (ngSubmit)="addProduct()">
+    <div class="form-group">
+      <label for="name">Nombre:</label>
+      <input type="text" id="name" name="name" [(ngModel)]="newProductName" required>
+    </div>
+
+    <div class="form-group">
+      <label for="price">Precio:</label>
+      <input type="number" id="price" name="price" [(ngModel)]="newProductPrice" required min="0.01">
+    </div>
+
+    <button type="submit" [disabled]="!newProductName || !newProductPrice">
+      ➕ Agregar
+    </button>
+  </form>
+</div>

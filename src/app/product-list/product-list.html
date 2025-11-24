@@ -1,0 +1,18 @@
+<h3>📦 Catálogo ({{ products.length }})</h3>
+
+<div class="product-list-container">
+  <div *ngFor="let product of products" class="product-card">
+    <div class="card-content">
+      <h4>{{ product.name }}</h4>
+      <p>Precio: {{ product.price | currency:'USD':'symbol':'1.2-2' }}</p>
+    </div>
+    
+    <button class="delete-btn" (click)="deleteProduct(product.id)">
+      ❌
+    </button>
+  </div>
+
+  <p *ngIf="products.length === 0" class="no-products">
+    No hay productos registrados.
+  </p>
+</div>

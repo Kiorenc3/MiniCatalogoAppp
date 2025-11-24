@@ -1,0 +1,46 @@
+<div class="main-app">
+  <h1>MiniCatálogoApp</h1>
+  
+  <div class="container-flex">
+    <div class="side-panel">
+      
+      <div class="filter-box">
+        <h3>🔍 Filtrar Productos</h3>
+        <label for="maxPrice">Precio Máximo (Menor o igual a):</label>
+        <input 
+          type="number" 
+          id="maxPrice" 
+          name="maxPrice" 
+          placeholder="Ej: 500" 
+          [(ngModel)]="maxPrice">
+      </div>
+      <hr> 
+
+      <div class="sort-controls">
+        <h3>⬆️ Ordenar por Precio</h3>
+        <button (click)="sortProducts('asc')" [class.active]="sortKey === 'asc'">
+          Precio ASC
+        </button>
+        <button (click)="sortProducts('desc')" [class.active]="sortKey === 'desc'">
+          Precio DESC
+        </button>
+      </div>
+      <hr> 
+      
+      <app-product-form 
+        (productCreated)="addProduct($event)">
+      </app-product-form>
+    </div>
+
+    <div class="main-panel">
+      <h3>💲 Total del Catálogo: 
+        {{ totalSum | currency:'USD':'symbol':'1.2-2' }}
+      </h3>
+      
+      <app-product-list 
+        [products]="filteredProducts" 
+        (productDeleted)="deleteProduct($event)">
+      </app-product-list>
+    </div>
+  </div>
+</div>
